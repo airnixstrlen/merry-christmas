@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Merry Christmas</title>
+  <meta name="description" content="Make a Christmas card, invitation or thank-you note, and save it as an image.">
+  <meta name="theme-color" content="#14253f">
+  <meta property="og:title" content="Happy Merry Christmas">
+  <meta property="og:description" content="Let it snow, then make your own Christmas card.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314253f'/%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.500 10.500l-19 11' stroke='white' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Yeseva+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <header>
+      <a class="follow" href="https://x.com/sujaljethwani?_intent=follow" target="_blank" rel="noopener noreferrer" aria-label="Follow @sujaljethwani on X (opens in a new tab)">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>
+        <span><span class="verb">Follow </span>@sujaljethwani</span>
+      </a>
+      <p id="countdown"><strong id="clock"></strong> <span id="clock-label"></span></p>
+    </header>
+
+    <main id="home">
+      <h1 id="title"><span>Happy</span> <span>Merry</span> <span>Christmas</span></h1>
+      <p id="message">Make a card for someone you love and save it as an image.</p>
+      <a class="button primary" href="#studio">Make a card</a>
+    </main>
+
+    <canvas id="snow" aria-hidden="true"></canvas>
+  </div>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <form id="maker">
+      <div class="pick">
+        <h2 id="studio-title">Make a card</h2>
+        <fieldset>
+          <legend>What’s it for?</legend>
+          <div id="kinds"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Choose a design</legend>
+          <div id="designs"></div>
+        </fieldset>
+      </div>
+
+      <div class="show">
+        <canvas id="preview" class="card" width="900" height="1200" role="img"></canvas>
+      </div>
+
+      <div class="write">
+        <div class="pair">
+          <div><label for="f-to">To</label><input id="f-to" name="to" maxlength="40" autocomplete="off"></div>
+          <div><label for="f-from">From</label><input id="f-from" name="from" maxlength="40" autocomplete="off"></div>
+        </div>
+        <div id="event" class="pair" hidden>
+          <div><label for="f-when">Date and time</label><input id="f-when" name="when" type="datetime-local" disabled></div>
+          <div><label for="f-where">Place</label><input id="f-where" name="where" maxlength="80" autocomplete="off" disabled></div>
+        </div>
+        <div class="label-row">
+          <label for="f-msg">Message</label>
+          <button id="idea" class="text" type="button">Suggest another</button>
+        </div>
+        <textarea id="f-msg" name="msg" maxlength="240" rows="4"></textarea>
+
+        <div class="actions">
+          <button class="primary">Save image</button>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <script src="art.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
